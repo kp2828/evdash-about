@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="EVDash brings scores, player highlights, sports stories, and a planned Yahoo Fantasy matchup into a personal game-day board.">
+  <meta name="description" content="EVDash is an adaptive personal dashboard for news, weather, markets, and sports. Explore the Auto board and a planned read-only Yahoo Fantasy card.">
   <meta name="theme-color" content="#101429">
-  <title>EVDash | Sunday board</title>
+  <title>EVDash | Personal dashboard</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="replay.js" defer></script>
+  <script src="boards.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -16,9 +17,9 @@
     <div class="shell nav-wrap">
       <a class="brand" href="./" aria-label="EVDash home"><img src="icon.svg" alt="" width="32" height="32">EVDash</a>
       <nav aria-label="Project">
-        <a href="#gallery">Board</a>
-        <a href="#wire">Players &amp; news</a>
-        <a href="#tour">Video</a>
+        <a href="#boards">Boards</a>
+        <a href="#wire">Highlights</a>
+        <a href="#yahoo">Yahoo Fantasy</a>
         <a class="nav-roadmap" href="#roadmap">Roadmap</a>
       </nav>
       <a class="nav-repo" href="https://github.com/kp2828/evdash-about">GitHub <span aria-hidden="true">↗</span></a>
@@ -29,27 +30,48 @@
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="kicker"><span></span> EVDash concept</p>
-          <h1 id="hero-title">Sunday<br>board</h1>
-          <p class="hero-note">Follow live scores, see the clips from your players, and catch injury updates and sports stories as they break. The planned Yahoo Fantasy view ties those updates back to your matchup.</p>
+          <h1 id="hero-title">My day<br>on one board</h1>
+          <p class="hero-note">EVDash is a personal dashboard for news, weather, markets, and live sports. Cards change size and position as the day develops. During games, a planned Yahoo Fantasy card adds my matchup alongside scores and highlights.</p>
           <div class="actions">
-            <a class="button solid" href="#tour">Watch the walkthrough <span aria-hidden="true">▶</span></a>
-            <a class="button ghost" href="#wire">See the Player Wire</a>
+            <a class="button solid" href="#boards">Explore the boards</a>
+            <a class="button ghost" href="#yahoo">Yahoo Fantasy plans</a>
           </div>
         </div>
         <figure class="hero-board">
-          <a href="media/sunday.webp"><img src="media/sunday.webp" width="1600" height="720" alt="EVDash Sunday board concept showing live game scores, a fantasy matchup, a player highlight, sports news, and injury status" fetchpriority="high"></a>
-          <figcaption>Sunday board concept <a href="media/sunday.webp">Open full screenshot <span aria-hidden="true">↗</span></a></figcaption>
+          <a href="media/auto-live.webp"><img src="media/auto-live.webp" width="1600" height="720" alt="EVDash Auto board at game time, with a featured game, a scoreboard, news, weather, and a smaller fantasy card" fetchpriority="high"></a>
+          <figcaption>Auto board concept <a href="media/auto-live.webp">Open full screenshot <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
     </section>
-    <div class="scope-strip">
-      <div class="shell"><p><strong>Planned integration</strong> Read-only Yahoo Fantasy access for a personal dashboard.</p><a href="#yahoo">Yahoo data and privacy <span aria-hidden="true">↘</span></a></div>
+  <div class="scope-strip">
+      <div class="shell"><p><strong>Yahoo Fantasy integration</strong> A read-only matchup card with links back to Yahoo.</p><a href="#yahoo">Integration and privacy <span aria-hidden="true">↘</span></a></div>
     </div>
+
+    <section class="section shell" id="boards">
+      <div class="section-head">
+        <div><h2>Auto, Sports, and Daily</h2></div>
+        <p>Auto gives more room to what’s happening. Compare a quiet morning with live games, or switch to a board built around sports or the rest of the day.</p>
+      </div>
+      <fieldset id="board-controls" class="board-controls" hidden>
+        <legend class="sr-only">Choose a board preview</legend>
+        <label><input type="radio" name="board" value="auto-morning" checked> <span>Auto · Morning</span></label>
+        <label><input type="radio" name="board" value="auto-live"> <span>Auto · Live games</span></label>
+        <label><input type="radio" name="board" value="sports"> <span>Sports</span></label>
+        <label><input type="radio" name="board" value="daily"> <span>Daily</span></label>
+      </fieldset>
+      <figure class="board-preview">
+        <a id="board-image-link" href="media/auto-morning.webp">
+          <img id="board-image" src="media/auto-morning.webp" width="1600" height="720" alt="Auto board in the morning with large weather and schedule cards, headlines, upcoming games, and markets" loading="lazy">
+        </a>
+        <figcaption id="board-caption" aria-live="polite">Morning starts with the weather and schedule. News, upcoming games, and the market brief fit below.</figcaption>
+      </figure>
+      <noscript><p><a href="media/auto-live.webp">Auto during games</a> · <a href="media/sports.webp">Sports board</a> · <a href="media/daily.webp">Daily board</a></p></noscript>
+    </section>
 
     <section class="section shell" id="gallery">
       <div class="section-head">
-        <div><h2>Before, during,<br>and after the games</h2></div>
-        <p>Three proposed dashboard views follow the Harbor Foxes and Summit Owls through a fictional Week 7.</p>
+        <div><p class="kicker">Fantasy card in focus</p><h2>A closer look at<br>the matchup</h2></div>
+        <p>The fantasy card can expand into a detail view when I want it. These proposed views follow the Harbor Foxes and Summit Owls through a fictional Week 7.</p>
       </div>
       <div class="gallery">
         <article class="feature">
@@ -92,7 +114,7 @@
               <p class="wire-time"><span class="tag news">League news</span> Sunday, 11:10 a.m. ET</p>
               <h3>Red Basin prepares to lean on the short passing game</h3>
               <p>A league-wide game preview would surface on the news board and on Rowan’s player card. You can follow the story even when your matchup is out of focus.</p>
-              <a href="media/live.webp">Open the Live Board screenshot <span aria-hidden="true">↗</span></a>
+              <a href="media/sunday.webp">Open the Sunday sports view <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </div>
@@ -157,22 +179,23 @@
 
     <section class="section roadmap" id="roadmap">
       <div class="shell">
-        <div class="section-head"><div><h2>Development roadmap</h2></div><p>The first milestone is personal fantasy football. Later concepts link the matchup to wider sports coverage and explain what changed across a season.</p></div>
+        <div class="section-head"><div><h2>Development roadmap</h2></div><p>Develop the boards around the rhythm of the day. Add a small Yahoo matchup card to the sports view and expand it as the integration develops.</p></div>
         <ol class="milestones">
-          <li><span>01 / FOUNDATION</span><h3>Connect a league</h3><p>Authenticate with Yahoo, load the league’s rosters and matchups, and display the weekly scoreboard and starters.</p></li>
-          <li><span>02 / GAME DAY</span><h3>Follow the action</h3><p>Link rostered players to kickoff times, availability updates, and relevant scoring events. Highlight the play behind each change where data permits.</p></li>
-          <li><span>03 / SEASON LAB</span><h3>Review the season</h3><p>Compare projection versus result, track points by roster slot, and rewind the moments that swung a matchup. Explore side-by-side lineup scenarios using the league’s scoring rules.</p></li>
-          <li><span>04 / EXPLORATION</span><h3>Adapt the board</h3><p>Explore a large-screen Game Day mode, a compact Matchup view, and optional public schedules, headlines, and video links that follow the players in focus.</p></li>
+          <li><span>01 / FOUNDATION</span><h3>Refine Auto</h3><p>Make weather, news, scores, and alerts share space as their importance changes. Keep dedicated Sports and Daily boards one click away.</p></li>
+          <li><span>02 / FANTASY CARD</span><h3>Connect a league</h3><p>Authorize with Yahoo to display the weekly matchup and starters. Link back to Yahoo for team, lineup, and player pages.</p></li>
+          <li><span>03 / GAME DAY</span><h3>Link sports context</h3><p>Link games, players, availability updates, and scoring events to their original reports and highlight clips where sources provide them.</p></li>
+          <li><span>04 / SEASON LAB</span><h3>Review the season</h3><p>Compare projections with results and rewind the moments that swung a matchup. Explore lineup scenarios using the league’s scoring rules.</p></li>
         </ol>
       </div>
     </section>
     <section class="section shell yahoo" id="yahoo">
-      <div><p class="kicker">Integration plan</p><h2>Yahoo Fantasy<br>in a private view</h2></div>
+      <div><p class="kicker">Integration plan</p><h2>A Yahoo Fantasy card<br>for EVDash</h2></div>
       <div>
-        <p>EVDash would use read-only Yahoo Fantasy Sports API access, subject to approval, to display league and team information from the developer’s own Yahoo account.</p>
+        <p>The card would use read-only Yahoo Fantasy Sports API access, subject to approval, to show a quick matchup and lineup summary for my own league. Yahoo Fantasy remains where I set lineups, manage the league, and make roster moves.</p>
         <dl>
           <div><dt>Data</dt><dd>Weekly matchups, scores, league settings, rosters, lineup slots, and player information available through the approved access.</dd></div>
           <div><dt>Workflow</dt><dd>Use Yahoo OAuth for account authorization. Refresh during active viewing, with local caching and refresh limits.</dd></div>
+          <div><dt>Open in Yahoo</dt><dd>The matchup, team, and player rows would link to the relevant Yahoo pages when available for the signed-in account. <a href="https://football.fantasysports.yahoo.com/">Open Yahoo Fantasy Football</a> or <a href="https://sports.yahoo.com/fantasy/">browse Yahoo Fantasy coverage</a>.</dd></div>
           <div><dt>Privacy</dt><dd>League data would stay in the developer’s private dashboard. The public showcase uses fictional teams, players, and scores. The proposed integration is read-only.</dd></div>
         </dl>
       </div>

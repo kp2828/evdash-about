@@ -21,6 +21,7 @@ a { color: inherit; text-underline-offset: .23em; }
 a:hover { text-decoration-thickness: .16em; }
 :focus-visible { outline: 3px solid #9477ff; outline-offset: 4px; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .shell { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
 .skip { position: absolute; top: 8px; left: 12px; z-index: 3; transform: translateY(-180%); padding: 10px; background: var(--paper); color: var(--ink); }
 .skip:focus { transform: none; }
@@ -59,6 +60,18 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.15; letter-spacing: 
 .section { padding-block: clamp(62px, 8vw, 108px); scroll-margin-top: 18px; }
 .section-head { display: grid; grid-template-columns: 1fr minmax(240px, .62fr); align-items: end; gap: 24px; margin-bottom: 38px; }
 .section-head > p, .feature-copy p, .replay-intro > p:last-child { color: var(--muted); max-width: 47ch; }
+#boards { padding-bottom: 24px; }
+.board-controls { margin: 0 0 13px; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.board-controls label { position: relative; }
+.board-controls input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.board-controls span { display: block; padding: 7px 12px; border: 1px solid #6a7090; border-radius: 4px; cursor: pointer; font-size: .92rem; }
+.board-controls :checked + span { background: var(--lavender); border-color: var(--lavender); color: var(--ink); font-weight: 700; }
+.board-controls :focus-visible + span { outline: 3px solid var(--lime); outline-offset: 3px; }
+.board-preview { background: #171d33; border: 1px solid #53617d; border-radius: 8px; overflow: clip; }
+.board-preview a { display: block; }
+.board-preview a:focus-visible { outline-offset: -4px; }
+.board-preview img { height: auto; }
+.board-preview figcaption { padding: 10px 15px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(17px, 2.8vw, 32px); }
 .feature { min-width: 0; }
 .screen { display: block; overflow: hidden; border-radius: 7px; border: 1px solid var(--line); background: var(--deep); }
@@ -145,7 +158,7 @@ dd { margin: 0; }
   .milestones { grid-template-columns: 1fr 1fr; gap: 25px 16px; }
 }
 @media (max-width: 370px) {
-  nav { gap: 8px; }
+  nav { gap: 8px; flex-wrap: wrap; justify-content: end; }
   .brand { font-size: 1.05rem; }
   .milestones { grid-template-columns: 1fr; }
 }

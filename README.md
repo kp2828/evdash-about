@@ -1,14 +1,22 @@
 # EVDash
 
-EVDash is a personal sports board in development. The proposed game-day view puts live scores, player clips, injury reports, and wider sports news next to a planned Yahoo Fantasy matchup.
+EVDash is a personal dashboard in development for news, weather, markets, and live sports. Its Auto board lets cards change size and position as the day develops. Yahoo Fantasy is a planned read-only card alongside the scores, highlights, and other sports coverage.
 
-[Open the Sunday board](https://kp2828.github.io/evdash-about/) · [Player Wire and highlights](https://kp2828.github.io/evdash-about/#wire) · [Watch the walkthrough](https://kp2828.github.io/evdash-about/#tour)
+[Explore the boards](https://kp2828.github.io/evdash-about/#boards) · [Player Wire and highlights](https://kp2828.github.io/evdash-about/#wire) · [Yahoo Fantasy integration](https://kp2828.github.io/evdash-about/#yahoo)
 
-[![EVDash Sunday board concept with fictional live scores, fantasy matchups, highlights, headlines, and injury reports](docs/media/sunday.webp)](https://kp2828.github.io/evdash-about/)
+[![EVDash Auto board at game time showing a featured game, a scoreboard, news, weather, and a smaller fantasy card](docs/media/auto-live.webp)](https://kp2828.github.io/evdash-about/#boards)
 
-The screens, videos, and replay show the product vision through a generated sample league. Yahoo Fantasy integration is planned and would use read-only access for personal use.
+The concept screens and videos use generated data.
 
-## A week in EVDash
+## Boards
+
+| Board | What it shows | Preview |
+| --- | --- | --- |
+| **Auto** | Weather and the schedule lead in the morning. Live games and breaking stories grow into that space as the day develops. | [Morning](docs/media/auto-morning.webp) · [Live games](docs/media/auto-live.webp) |
+| **Sports** | Scoreboard, a featured game, highlights, injury updates, and upcoming games. | [Sports board](docs/media/sports.webp) |
+| **Daily** | Weather, schedule, headlines, and markets. | [Daily board](docs/media/daily.webp) |
+
+## Fantasy card in focus
 
 | View | What the concept shows | Preview |
 | --- | --- | --- |
@@ -32,8 +40,8 @@ See the [video gallery](https://kp2828.github.io/evdash-about/#tour) for both vi
 
 ## What I’d build with Yahoo Fantasy
 
-The first milestone is a private, read-only dashboard for my own Yahoo Fantasy football league. I plan to authorize it with my Yahoo account and display weekly matchups, points, lineups, and players still to play. Later concepts explore scoring history, pregame lineup checks, and a game-day view that can connect fantasy scoring changes to relevant football plays where data is available.
+I plan to authorize EVDash with my Yahoo account and show weekly matchups, points, lineups, and players still to play in a small card. For a lineup change, league management, or a full player or team page, the card would send me to Yahoo. Later ideas include scoring history, pregame lineup checks, and links between a score change and the relevant football play where data is available.
 
 Yahoo league data would stay in my private local dashboard. The public showcase uses fictional teams, players, and scores. It includes no real league data and the proposed API use requires no write access.
 
-[Development roadmap](https://kp2828.github.io/evdash-about/#roadmap) · [Project contact on GitHub](https://github.com/kp2828)
+[Open Yahoo Fantasy Football](https://football.fantasysports.yahoo.com/) · [Development roadmap](https://kp2828.github.io/evdash-about/#roadmap) · [Project contact on GitHub](https://github.com/kp2828)
