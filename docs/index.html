@@ -3,58 +3,190 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="EVDash is a personal dashboard for headlines, scores, weather, markets, and video. See future layouts rendered in the app with sample data.">
-  <meta name="theme-color" content="#151c26">
+  <meta name="description" content="EVDash is a personal dashboard for sports, news, weather, markets, and highlights. Explore a game-day concept with an optional Yahoo Fantasy card.">
+  <meta name="theme-color" content="#13263a">
   <title>EVDash</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="gameday.js"></script>
 </head>
 <body>
-  <header>
-    <div class="page bar">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
       <a class="brand" href="./"><img src="icon.svg" width="25" height="25" alt="">EVDash</a>
-      <nav aria-label="Project"><a href="#boards">Boards</a><a href="#recording">Recording</a><a href="#yahoo">Yahoo add-on</a><a href="https://github.com/kp2828/evdash-about">GitHub</a></nav>
+      <nav aria-label="Project"><a href="#dashboard">Board demo</a><a href="#examples">Examples</a><a href="#yahoo">Yahoo add-on</a><a href="https://github.com/kp2828/evdash-about">GitHub</a></nav>
     </div>
   </header>
-  <main class="page">
-    <h1>EVDash</h1>
-    <p class="intro">I’m building EVDash as a dashboard I can leave open during the day. It brings headlines, scores, weather, markets and media into one place. I can choose a dedicated board or let Auto rearrange the cards as the day changes.</p>
-    <p class="capture-note">Screenshots and recording from EVDash running in demo mode. The layouts show how I’d like the board to evolve. All the data shown is fictional.</p>
-    <figure>
-      <a href="captures/auto.webp"><img src="captures/auto.webp" width="1536" height="730" alt="EVDash Auto board with fictional scores, news and supporting cards"></a>
-      <figcaption><strong>Auto.</strong> The dashboard can give a game more room and keep the rest of the day in view. <a href="captures/auto.webp">Full screenshot</a></figcaption>
-    </figure>
-    <section id="boards">
-      <h2>Other boards</h2>
-      <div class="grid">
-        <figure>
-          <a href="captures/sports.webp"><img src="captures/sports.webp" width="1536" height="730" alt="EVDash Sports board with a featured game, other scores, and sports coverage" loading="lazy"></a>
-          <figcaption><strong>Sports.</strong> Follow a game, scan the rest of the slate, and see related coverage. <a href="captures/sports.webp">Full screenshot</a></figcaption>
-        </figure>
-        <figure>
-          <a href="captures/news.webp"><img src="captures/news.webp" width="1536" height="730" alt="EVDash News board with fictional news headlines" loading="lazy"></a>
-          <figcaption><strong>News.</strong> Give the headlines room when I’m following a story. <a href="captures/news.webp">Full screenshot</a></figcaption>
-        </figure>
+  <main class="shell" id="main">
+    <div class="intro">
+      <div><h1>EVDash</h1><p>My always-on board for the day’s news, live games, weather, markets, and video. This game-day mockup shows how a small fantasy card could connect the games I’m watching to the players in my matchup.</p></div>
+      <span class="demo-mark">Interactive mockup · Fictional data</span>
+    </div>
+
+    <section class="dashboard" id="dashboard" aria-label="Interactive EVDash mockup">
+      <div class="dash-strip">
+        <div class="today"><time id="mock-time">4:18<span> PM</span></time><span>Sunday · Week 7</span></div>
+        <div class="weather"><span>Weather</span><b>56°</b><span>Mostly cloudy</span></div>
+        <div class="market"><span>Market close</span><b>5,482 <small class="positive">+0.52%</small></b><span>S&amp;P 500 · Sample</span></div>
+        <div class="dash-modes" role="group" aria-label="Select a board">
+          <button type="button" data-board="auto" aria-pressed="false">Auto</button>
+          <button type="button" data-board="gameday" aria-pressed="true">Game Day</button>
+          <button type="button" data-board="lineup" aria-pressed="false">Kickoff</button>
+          <button type="button" data-board="standings" aria-pressed="false">Standings</button>
+        </div>
       </div>
-      <p>In the demo, Northport’s Jordan Vale leaves a game with an ankle injury. The Sports board puts the report next to the score. I’d like the board to link that report to Vale’s lineup slot and take me from a scoring play to its highlight when a clip is available.</p>
-    </section>
-    <section id="recording">
-      <h2>Board recording</h2>
-      <p>Auto, Sports, and News in the running app, using the same sample inputs.</p>
-      <div class="recording">
-        <video controls preload="none" playsinline poster="captures/auto.webp" aria-label="Screen recording of switching between EVDash boards">
-          <source src="captures/board-tour.mp4" type="video/mp4">
-          <a href="captures/board-tour.mp4">Open the screen recording</a>
-        </video>
+
+      <div class="mock-grid" data-mode="gameday">
+        <section class="panel score-card" aria-labelledby="scores-title">
+          <div class="panel-head"><h2 id="scores-title">Scores</h2><span id="score-window" class="live-dot">In progress</span></div>
+          <div class="game active-game" id="red-game">
+            <span id="featured-clock" class="game-time">Q4 · 6:24</span>
+            <div><span class="team-icon red">RB</span><span>Red Basin</span><strong id="red-score">24</strong></div>
+            <div><span class="team-icon blue">NP</span><span>Northport</span><strong>17</strong></div>
+            <button class="game-link" type="button" data-game-clip="rowan">Rowan highlight ↗</button>
+          </div>
+          <div class="game" id="lake-game">
+            <span id="second-clock" class="game-time">Q4 · 9:11</span>
+            <div><span class="team-icon neutral">BC</span><span>Bay City</span><strong>21</strong></div>
+            <div><span class="team-icon green">LC</span><span>Lake County</span><strong id="lake-score">24</strong></div>
+            <button class="game-link" type="button" data-game-clip="mills">Mills highlight ↗</button>
+          </div>
+          <div class="score-line"><span>Capitol 13 &nbsp;·&nbsp; Westport 13</span><span>Half</span></div>
+        </section>
+
+        <section class="panel news-card" aria-labelledby="news-title">
+          <div class="panel-head"><h2 id="news-title">News</h2><span>Sports &amp; local</span></div>
+          <details open class="news-item" id="vale-report">
+            <summary>Northport awaits word on Vale’s ankle</summary>
+            <p>Vale left during the third quarter. He is questionable to return. His WR slot stays on the matchup card so I can see the story beside the score.</p>
+            <small>Sports desk · Q3 3:42 · My team</small>
+          </details>
+          <details class="news-item"><summary>Lake County leans on Mills late</summary><p>The Owls’ running back gets the goal-line carry while Lake County tries to run out the clock.</p><small>Sports desk · Opponent</small></details>
+          <details class="news-item"><summary>Late trains added for the Sunday games</summary><p>The regional rail desk lists two additional evening departures from Northport Station.</p><small>Local desk · 4:02 PM</small></details>
+        </section>
+
+        <section class="panel fantasy-card" id="matchup" aria-labelledby="matchup-title">
+          <div class="panel-head"><h2 id="matchup-title">Fantasy matchup</h2><span>Week 7 · Sample league</span></div>
+          <div class="match-hero">
+            <div class="team-box mine"><span>My team</span><b>Harbor Foxes</b><strong id="my-score">112.08</strong><small id="my-left">2 playing</small></div>
+            <div class="team-box theirs"><span>Opponent</span><b>Summit Owls</b><strong id="opp-score">97.42</strong><small id="opp-left">3 playing</small></div>
+          </div>
+          <p class="match-margin" id="match-margin" aria-live="polite">Harbor leads by 14.66</p>
+          <div class="phase-control" role="group" aria-label="Matchup timeline">
+            <button type="button" data-phase="0" aria-pressed="false">Before plays</button>
+            <button type="button" data-phase="1" aria-pressed="true">Rowan TD</button>
+            <button type="button" data-phase="2" aria-pressed="false">Mills TD</button>
+            <button type="button" data-phase="3" aria-pressed="false">Final</button>
+          </div>
+          <div class="play-receipt" id="play-receipt" aria-live="polite">
+            <div><b id="receipt-title">Malik Rowan · 14-yard receiving TD</b><span id="receipt-detail">6.00 touchdown + 1.40 receiving yards</span></div>
+            <strong id="receipt-delta" class="positive">+7.40</strong>
+          </div>
+          <div class="roster-scroll" tabindex="0" aria-label="Starting lineup score comparison">
+            <table class="roster">
+              <caption>Starting lineups · Sample five-slot format</caption>
+              <thead><tr><th scope="col">Slot</th><th scope="col">Harbor Foxes</th><th scope="col"><span class="sr-only">Harbor points</span>Pts</th><th scope="col">Summit Owls</th><th scope="col"><span class="sr-only">Summit points</span>Pts</th></tr></thead>
+              <tbody id="lineups">
+                <tr><th scope="row">QB</th><td>Theo Mercer</td><td>22.68</td><td>Riley Voss</td><td>22.02</td></tr>
+                <tr><th scope="row">WR</th><td>Malik Rowan</td><td>21.40</td><td>Sam Ridge</td><td>17.40</td></tr>
+                <tr><th scope="row">RB</th><td>Ellis Shaw</td><td>29.20</td><td>Devon Mills</td><td>18.00</td></tr>
+                <tr><th scope="row">WR</th><td>Jordan Vale <span class="tag injury">Q</span></td><td>12.80</td><td>Casey Wynn</td><td>17.00</td></tr>
+                <tr><th scope="row">FLEX</th><td>Cameron Holt</td><td>26.00</td><td>Remy Cole</td><td>23.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-links"><button type="button" data-board="standings">League standings</button><button type="button" id="open-injury">Vale injury update</button><a href="https://football.fantasysports.yahoo.com/">Yahoo Fantasy Football ↗</a></div>
+        </section>
+
+        <section class="panel kickoff-card" id="kickoff" aria-labelledby="kickoff-title" hidden>
+          <div class="panel-head"><h2 id="kickoff-title">Kickoff check</h2><span>Sunday · 12:36 PM</span></div>
+          <p class="kickoff-intro">A saved pregame view of the same Week 7 matchup. Use it to check the starters before their games.</p>
+          <div class="kickoff-teams">
+            <div><span>My team</span><b>Harbor Foxes</b><small>4–2 · 1 starter to review</small></div>
+            <div><span>Opponent</span><b>Summit Owls</b><small>3–3 · 5 starters scheduled</small></div>
+          </div>
+          <div class="roster-scroll" tabindex="0" aria-label="Pregame starter status and kickoff times">
+            <table class="roster kickoff-table">
+              <thead><tr><th scope="col">Slot</th><th scope="col">Starter</th><th scope="col">Kickoff</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">QB</th><td>Theo Mercer</td><td>1:00 PM</td><td>Available</td></tr>
+                <tr><th scope="row">WR</th><td>Malik Rowan</td><td>1:00 PM</td><td>Available</td></tr>
+                <tr><th scope="row">RB</th><td>Ellis Shaw</td><td>1:00 PM</td><td>Available</td></tr>
+                <tr class="review-row"><th scope="row">WR</th><td>Jordan Vale</td><td>1:00 PM</td><td><span class="tag injury">Questionable</span></td></tr>
+                <tr><th scope="row">FLEX</th><td>Cameron Holt</td><td>4:05 PM</td><td>Available</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pregame-note"><b>12:36 PM · Northport warmups</b><p>Vale is limited with an ankle injury. The next check is the inactive list. Bench WR Ari Lane plays at 4:05 PM.</p></div>
+          <div class="card-links"><button type="button" data-board="gameday">Back to Game Day</button><a href="https://football.fantasysports.yahoo.com/">Set lineup in Yahoo ↗</a></div>
+        </section>
+
+        <section class="panel highlights-card" aria-labelledby="highlights-title">
+          <div class="panel-head"><h2 id="highlights-title">Highlights</h2><span>My team &amp; opponent</span></div>
+          <div class="video-frame">
+            <video id="play-video" controls playsinline preload="none" poster="highlights/rowan.webp" aria-label="Simulated highlight of Malik Rowan’s touchdown">
+              <source src="highlights/rowan.mp4" type="video/mp4">
+              <a href="highlights/rowan.mp4">Open the sample clip</a>
+            </video>
+          </div>
+          <div class="highlight-copy"><b id="clip-title">Rowan takes it 14 yards for six</b><p id="clip-info">Red Basin at Northport · Q4 6:24 · Simulated play</p></div>
+          <div class="clip-list" aria-label="Highlight queue">
+            <button type="button" data-clip="rowan" aria-pressed="true"><span class="play-icon" aria-hidden="true">▶</span><span><b>Rowan receiving TD</b><small>My team · Red Basin</small></span><strong class="positive">+7.40</strong></button>
+            <button type="button" data-clip="mills" aria-pressed="false"><span class="play-icon" aria-hidden="true">▶</span><span><b>Mills 18-yard run</b><small>Opponent · Lake County</small></span><strong class="opponent-ink">+7.80</strong></button>
+          </div>
+          <p class="clip-note">Choose a clip to see the corresponding scoring change.</p>
+        </section>
+
+        <section class="panel standings-card" id="standings" aria-labelledby="standings-title" hidden>
+          <div class="panel-head"><h2 id="standings-title">League standings</h2><span>After Week 7 · Sample league</span></div>
+          <div class="roster-scroll" tabindex="0" aria-label="League standings by record and points">
+            <table class="roster ranks">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">W–L</th><th scope="col">Pts for</th><th scope="col">Week 7</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><th scope="row">River City Comets</th><td>6–1</td><td>894.16</td><td>W 139.24</td></tr>
+                <tr class="my-rank"><td>2</td><th scope="row">Harbor Foxes <small>My team</small></th><td>5–2</td><td>857.60</td><td>W 126.84</td></tr>
+                <tr><td>3</td><th scope="row">Cedar Rovers</th><td>4–3</td><td>830.18</td><td>W 118.58</td></tr>
+                <tr class="opp-rank"><td>4</td><th scope="row">Summit Owls <small>Opponent</small></th><td>3–4</td><td>814.30</td><td>L 119.32</td></tr>
+                <tr><td>5</td><th scope="row">East Bank Pilots</th><td>2–5</td><td>763.04</td><td>L 107.20</td></tr>
+                <tr><td>6</td><th scope="row">Mill Road Bears</th><td>1–6</td><td>741.94</td><td>L 96.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="standing-note">Harbor moves to 5–2 after a 126.84–119.32 win. The league view keeps the result and matchup together.</p>
+          <div class="recent">
+            <h3>Last three weeks</h3>
+            <div><span>Harbor Foxes</span><span>W5 <b>113.40</b></span><span>W6 <b>120.68</b></span><span>W7 <b>126.84</b></span></div>
+            <div><span>Summit Owls</span><span>W5 <b>105.10</b></span><span>W6 <b>123.72</b></span><span>W7 <b>119.32</b></span></div>
+          </div>
+          <div class="card-links"><button type="button" data-board="gameday">Back to Game Day</button><a href="https://football.fantasysports.yahoo.com/">Manage league in Yahoo ↗</a></div>
+        </section>
       </div>
-      <p class="caption"><a href="captures/board-tour.mp4">Open recording as MP4</a> · Silent screen capture</p>
+      <p class="board-note" id="board-note">Game Day brings the active matchup forward with the scores and related clips.</p>
+      <noscript><p class="board-note">The example starts at Rowan’s touchdown. Enable JavaScript to step through the matchup and view the standings.</p></noscript>
     </section>
-    <section id="yahoo">
-      <h2>Optional Yahoo Fantasy card</h2>
-      <p>I’d use read-only Yahoo Fantasy Sports API access to add a compact card for my own league. It would show my current matchup, lineup and players still to play. A relevant injury story or highlight could appear alongside it when another source has that coverage.</p>
-      <p>If I need the full matchup, team roster, player details, or to change a lineup, the card would link me back to the corresponding Yahoo page when available. Authorization and league data would stay with my private EVDash instance. <a href="https://football.fantasysports.yahoo.com/">Open Yahoo Fantasy Football</a>.</p>
+
+    <section class="below" id="examples">
+      <div class="section-heading"><h2>How the board connects it</h2><p>The same sample Sunday, from the play on the field to the league result.</p></div>
+      <div class="examples">
+        <article><h3>Check the lineup before kickoff</h3><p>Vale is limited in warmups. His kickoff time, the injury update, and a late-window bench option show up together. Any lineup change still happens in Yahoo.</p><button type="button" data-board="lineup">Open the kickoff check</button></article>
+        <article><h3>A play changes two scores</h3><p>Red Basin goes ahead 24–17 when Malik Rowan catches a 14-yard touchdown. The highlight gets linked to his WR row. The Foxes go from 104.68 to 112.08.</p><button type="button" data-example="1">Show Rowan’s scoring play</button></article>
+        <article><h3>The opponent answers</h3><p>Devon Mills scores an 18-yard rushing touchdown. The Owls gain 7.80 to reach 105.22 and cut the lead to 6.86. Their highlight gets the same treatment as my team’s.</p><button type="button" data-example="2">Show Mills’s scoring play</button></article>
+        <article><h3>What mattered by the final</h3><p>An injury report stays beside its lineup slot. The final totals stay attached to the matchup, so I can check what changed and see where both teams landed in the standings.</p><button type="button" data-example="3">Show final and standings</button></article>
+      </div>
     </section>
+
+    <section id="yahoo" class="below yahoo">
+      <div><h2>Optional Yahoo Fantasy add-on</h2><p>Yahoo would supply my league’s scores, rosters, matchup, and standings through read-only access. EVDash would place those beside available game scores, stories, injury notes, and highlights from its other sources. League data would stay on my local dashboard.</p><p>Full matchup, team, and player pages would open in Yahoo when available. Lineup changes, transactions, and league management stay there.</p></div>
+      <a href="https://football.fantasysports.yahoo.com/">Open Yahoo Fantasy Football ↗</a>
+    </section>
+
+    <details id="boards" class="board-reference">
+      <summary>Current EVDash board captures</summary>
+      <p>The interactive board above is a proposed layout. These captures are from the running EVDash app with sample data.</p>
+      <div class="references"><a href="captures/auto.webp">Auto screenshot</a><a href="captures/sports.webp">Sports screenshot</a><a href="captures/news.webp">News screenshot</a><a href="captures/board-tour.mp4">Board recording</a></div>
+    </details>
   </main>
-  <footer class="page"><a href="https://github.com/kp2828/evdash-about">Project on GitHub</a></footer>
+  <footer class="shell"><a href="https://github.com/kp2828/evdash-about">Project on GitHub</a><span>Personal project · All demo data is fictional</span></footer>
 </body>
 </html>
