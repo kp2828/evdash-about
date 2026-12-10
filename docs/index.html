@@ -3,206 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="EVDash is an adaptive personal dashboard for news, weather, markets, and sports. Explore the Auto board and a planned read-only Yahoo Fantasy card.">
-  <meta name="theme-color" content="#101429">
-  <title>EVDash | Personal dashboard</title>
+  <meta name="description" content="EVDash is a personal dashboard for headlines, scores, weather, markets, and video. See future layouts rendered in the app with sample data.">
+  <meta name="theme-color" content="#151c26">
+  <title>EVDash</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="replay.js" defer></script>
-  <script src="boards.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="shell nav-wrap">
-      <a class="brand" href="./" aria-label="EVDash home"><img src="icon.svg" alt="" width="32" height="32">EVDash</a>
-      <nav aria-label="Project">
-        <a href="#boards">Boards</a>
-        <a href="#wire">Highlights</a>
-        <a href="#yahoo">Yahoo Fantasy</a>
-        <a class="nav-roadmap" href="#roadmap">Roadmap</a>
-      </nav>
-      <a class="nav-repo" href="https://github.com/kp2828/evdash-about">GitHub <span aria-hidden="true">↗</span></a>
+  <header>
+    <div class="page bar">
+      <a class="brand" href="./"><img src="icon.svg" width="25" height="25" alt="">EVDash</a>
+      <nav aria-label="Project"><a href="#boards">Boards</a><a href="#recording">Recording</a><a href="#yahoo">Yahoo add-on</a><a href="https://github.com/kp2828/evdash-about">GitHub</a></nav>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="kicker"><span></span> EVDash concept</p>
-          <h1 id="hero-title">My day<br>on one board</h1>
-          <p class="hero-note">EVDash is a personal dashboard for news, weather, markets, and live sports. Cards change size and position as the day develops. During games, a planned Yahoo Fantasy card adds my matchup alongside scores and highlights.</p>
-          <div class="actions">
-            <a class="button solid" href="#boards">Explore the boards</a>
-            <a class="button ghost" href="#yahoo">Yahoo Fantasy plans</a>
-          </div>
-        </div>
-        <figure class="hero-board">
-          <a href="media/auto-live.webp"><img src="media/auto-live.webp" width="1600" height="720" alt="EVDash Auto board at game time, with a featured game, a scoreboard, news, weather, and a smaller fantasy card" fetchpriority="high"></a>
-          <figcaption>Auto board concept <a href="media/auto-live.webp">Open full screenshot <span aria-hidden="true">↗</span></a></figcaption>
+  <main class="page">
+    <h1>EVDash</h1>
+    <p class="intro">I’m building EVDash as a dashboard I can leave open during the day. It brings headlines, scores, weather, markets and media into one place. I can choose a dedicated board or let Auto rearrange the cards as the day changes.</p>
+    <p class="capture-note">Screenshots and recording from EVDash running in demo mode. The layouts show how I’d like the board to evolve. All the data shown is fictional.</p>
+    <figure>
+      <a href="captures/auto.webp"><img src="captures/auto.webp" width="1536" height="730" alt="EVDash Auto board with fictional scores, news and supporting cards"></a>
+      <figcaption><strong>Auto.</strong> The dashboard can give a game more room and keep the rest of the day in view. <a href="captures/auto.webp">Full screenshot</a></figcaption>
+    </figure>
+    <section id="boards">
+      <h2>Other boards</h2>
+      <div class="grid">
+        <figure>
+          <a href="captures/sports.webp"><img src="captures/sports.webp" width="1536" height="730" alt="EVDash Sports board with a featured game, other scores, and sports coverage" loading="lazy"></a>
+          <figcaption><strong>Sports.</strong> Follow a game, scan the rest of the slate, and see related coverage. <a href="captures/sports.webp">Full screenshot</a></figcaption>
+        </figure>
+        <figure>
+          <a href="captures/news.webp"><img src="captures/news.webp" width="1536" height="730" alt="EVDash News board with fictional news headlines" loading="lazy"></a>
+          <figcaption><strong>News.</strong> Give the headlines room when I’m following a story. <a href="captures/news.webp">Full screenshot</a></figcaption>
         </figure>
       </div>
+      <p>In the demo, Northport’s Jordan Vale leaves a game with an ankle injury. The Sports board puts the report next to the score. I’d like the board to link that report to Vale’s lineup slot and take me from a scoring play to its highlight when a clip is available.</p>
     </section>
-  <div class="scope-strip">
-      <div class="shell"><p><strong>Yahoo Fantasy integration</strong> A read-only matchup card with links back to Yahoo.</p><a href="#yahoo">Integration and privacy <span aria-hidden="true">↘</span></a></div>
-    </div>
-
-    <section class="section shell" id="boards">
-      <div class="section-head">
-        <div><h2>Auto, Sports, and Daily</h2></div>
-        <p>Auto gives more room to what’s happening. Compare a quiet morning with live games, or switch to a board built around sports or the rest of the day.</p>
+    <section id="recording">
+      <h2>Board recording</h2>
+      <p>Auto, Sports, and News in the running app, using the same sample inputs.</p>
+      <div class="recording">
+        <video controls preload="none" playsinline poster="captures/auto.webp" aria-label="Screen recording of switching between EVDash boards">
+          <source src="captures/board-tour.mp4" type="video/mp4">
+          <a href="captures/board-tour.mp4">Open the screen recording</a>
+        </video>
       </div>
-      <fieldset id="board-controls" class="board-controls" hidden>
-        <legend class="sr-only">Choose a board preview</legend>
-        <label><input type="radio" name="board" value="auto-morning" checked> <span>Auto · Morning</span></label>
-        <label><input type="radio" name="board" value="auto-live"> <span>Auto · Live games</span></label>
-        <label><input type="radio" name="board" value="sports"> <span>Sports</span></label>
-        <label><input type="radio" name="board" value="daily"> <span>Daily</span></label>
-      </fieldset>
-      <figure class="board-preview">
-        <a id="board-image-link" href="media/auto-morning.webp">
-          <img id="board-image" src="media/auto-morning.webp" width="1600" height="720" alt="Auto board in the morning with large weather and schedule cards, headlines, upcoming games, and markets" loading="lazy">
-        </a>
-        <figcaption id="board-caption" aria-live="polite">Morning starts with the weather and schedule. News, upcoming games, and the market brief fit below.</figcaption>
-      </figure>
-      <noscript><p><a href="media/auto-live.webp">Auto during games</a> · <a href="media/sports.webp">Sports board</a> · <a href="media/daily.webp">Daily board</a></p></noscript>
+      <p class="caption"><a href="captures/board-tour.mp4">Open recording as MP4</a> · Silent screen capture</p>
     </section>
-
-    <section class="section shell" id="gallery">
-      <div class="section-head">
-        <div><p class="kicker">Fantasy card in focus</p><h2>A closer look at<br>the matchup</h2></div>
-        <p>The fantasy card can expand into a detail view when I want it. These proposed views follow the Harbor Foxes and Summit Owls through a fictional Week 7.</p>
-      </div>
-      <div class="gallery">
-        <article class="feature">
-          <a class="screen" href="media/kickoff.webp"><img src="media/kickoff.webp" alt="Kickoff Desk concept with a fictional questionable wide receiver, starter status, and kickoff planning" loading="lazy"></a>
-          <div class="feature-copy"><p class="phase">Before kickoff</p><h3>Kickoff Desk</h3><p>Jordan Vale is questionable. His starting slot, kickoff time, and a bench option are visible together so you know what to check before the game.</p><a href="media/kickoff.webp">Open full screenshot <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="feature">
-          <a class="screen" href="media/live.webp"><img src="media/live.webp" alt="Live Board concept showing the current matchup, starters still to play, and the play that moved the score" loading="lazy"></a>
-          <div class="feature-copy"><p class="phase">During games</p><h3>Live Board</h3><p>See the score, who’s still to play, and the last event that moved your matchup. Open the associated highlight when a source has one.</p><a href="media/live.webp">Open full screenshot <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="feature">
-          <a class="screen" href="media/review.webp"><img src="media/review.webp" alt="Week Review concept with a fictional final score and multiweek scoring history" loading="lazy"></a>
-          <div class="feature-copy"><p class="phase">After the final</p><h3>Week Review</h3><p>Trace how the points added up by lineup slot and compare the total with earlier weeks.</p><a href="media/review.webp">Open full screenshot <span aria-hidden="true">↗</span></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section player-wire" id="wire">
-      <div class="shell">
-        <div class="section-head">
-          <div><h2>Player Wire</h2></div>
-          <p>The board would still carry league scores and major sports stories. A player or team you follow would bring related clips, reports, and game context closer to the top.</p>
-        </div>
-        <div class="wire-grid">
-          <figure class="wire-clip">
-            <video controls playsinline preload="none" poster="media/highlight-poster.webp" aria-label="Animated illustration of Malik Rowan's fictional touchdown">
-              <source src="media/highlight.mp4" type="video/mp4">
-              <a href="media/highlight.mp4">Open the example highlight</a>
-            </video>
-            <figcaption><div><p class="kicker">Player highlight · Simulated clip</p><h3>Rowan takes it 14 yards for six</h3><p>Red Basin pulls ahead late in the fourth. The same play adds 7.40 points to the Harbor Foxes’ matchup.</p></div><a href="#replay">See fantasy impact <span aria-hidden="true">↘</span></a></figcaption>
-          </figure>
-          <div class="wire-feed">
-            <article class="wire-story">
-              <p class="wire-time"><span class="tag injury">Injury update</span> Sunday, 12:36 p.m. ET</p>
-              <h3>Vale limited in warmups ahead of Northport kickoff</h3>
-              <p>The Harbor Foxes’ WR1 is questionable with an ankle injury. The update appears beside his starting slot and the next check for the inactive list.</p>
-              <details><summary>View the sample timeline</summary><ul><li><strong>Friday</strong> Limited practice.</li><li><strong>Sunday morning</strong> Listed questionable.</li><li><strong>12:36 p.m.</strong> Limited in warmups. Game status still pending.</li></ul></details>
-            </article>
-            <article class="wire-story">
-              <p class="wire-time"><span class="tag news">League news</span> Sunday, 11:10 a.m. ET</p>
-              <h3>Red Basin prepares to lean on the short passing game</h3>
-              <p>A league-wide game preview would surface on the news board and on Rowan’s player card. You can follow the story even when your matchup is out of focus.</p>
-              <a href="media/sunday.webp">Open the Sunday sports view <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-        <p class="wire-note">Example stories, timestamps, and play animation are fictional. Planned source links would open the original report or authorized clip.</p>
-      </div>
-    </section>
-
-    <section class="section film" id="tour">
-      <div class="shell">
-        <div class="section-head">
-          <div><h2>From lineup check<br>to final score</h2></div>
-          <p>Follow the same fictional matchup across all three views. The videos use on-screen narration and are designed to be watched without sound.</p>
-        </div>
-        <div class="film-grid">
-          <figure>
-            <video controls playsinline preload="none" poster="media/live.webp" aria-label="EVDash product walkthrough">
-              <source src="media/tour.mp4" type="video/mp4">
-              <a href="media/tour.mp4">Open the walkthrough video</a>
-            </video>
-            <figcaption><strong>Product walkthrough</strong><a href="media/tour.mp4">Open MP4 <span aria-hidden="true">↗</span></a></figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" poster="media/replay-poster.webp" aria-label="Fantasy scoring example video">
-              <source src="media/replay.mp4" type="video/mp4">
-              <a href="media/replay.mp4">Open the scoring example video</a>
-            </video>
-            <figcaption><strong>One play, 7.40 points</strong><a href="media/replay.mp4">Open MP4 <span aria-hidden="true">↗</span></a></figcaption>
-          </figure>
-        </div>
-        <details class="transcript">
-          <summary>Read the walkthrough</summary>
-          <p><strong>Kickoff Desk.</strong> Review lineup slots and upcoming kickoffs. Jordan Vale’s questionable tag draws attention to his slot before his game.</p>
-          <p><strong>Live Board.</strong> Malik Rowan catches a 14-yard touchdown. In the example scoring rules, six points for the touchdown and 1.40 for receiving yards move the Foxes from 104.68 to 112.08.</p>
-          <p><strong>Week Review.</strong> The Foxes finish at 126.84, ahead of the Owls at 119.32. Review scoring by slot and compare the result with earlier weeks.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="section shell replay-section" id="replay">
-      <div class="replay-intro">
-        <p class="kicker">Interactive example</p>
-        <h2>What moved<br>the matchup</h2>
-        <p>Step through a fictional scoring play. This example uses standard receiving scoring, with six points for a touchdown and one point per ten receiving yards.</p>
-      </div>
-      <div class="replay-panel">
-        <div class="replay-top"><strong>Week 7 matchup</strong><span>Simulated scoring</span></div>
-        <div class="teams">
-          <div><span>Harbor Foxes</span><strong id="foxes-score">104.68</strong></div>
-          <div><span>Summit Owls</span><strong>97.42</strong></div>
-        </div>
-        <div id="play-update" class="play-update" aria-live="polite" aria-atomic="true">
-          <strong id="play-title">Before the play</strong>
-          <span id="play-detail">Harbor leads by 7.26 with the fourth quarter in progress.</span>
-        </div>
-        <div class="replay-controls" hidden>
-          <button type="button" id="previous" aria-pressed="true">Before the play</button>
-          <button type="button" id="next" aria-pressed="false">Apply scoring play</button>
-        </div>
-        <noscript><p>After Malik Rowan’s 14-yard TD, the Foxes gain 7.40 to reach 112.08.</p></noscript>
-      </div>
-    </section>
-
-    <section class="section roadmap" id="roadmap">
-      <div class="shell">
-        <div class="section-head"><div><h2>Development roadmap</h2></div><p>Develop the boards around the rhythm of the day. Add a small Yahoo matchup card to the sports view and expand it as the integration develops.</p></div>
-        <ol class="milestones">
-          <li><span>01 / FOUNDATION</span><h3>Refine Auto</h3><p>Make weather, news, scores, and alerts share space as their importance changes. Keep dedicated Sports and Daily boards one click away.</p></li>
-          <li><span>02 / FANTASY CARD</span><h3>Connect a league</h3><p>Authorize with Yahoo to display the weekly matchup and starters. Link back to Yahoo for team, lineup, and player pages.</p></li>
-          <li><span>03 / GAME DAY</span><h3>Link sports context</h3><p>Link games, players, availability updates, and scoring events to their original reports and highlight clips where sources provide them.</p></li>
-          <li><span>04 / SEASON LAB</span><h3>Review the season</h3><p>Compare projections with results and rewind the moments that swung a matchup. Explore lineup scenarios using the league’s scoring rules.</p></li>
-        </ol>
-      </div>
-    </section>
-    <section class="section shell yahoo" id="yahoo">
-      <div><p class="kicker">Integration plan</p><h2>A Yahoo Fantasy card<br>for EVDash</h2></div>
-      <div>
-        <p>The card would use read-only Yahoo Fantasy Sports API access, subject to approval, to show a quick matchup and lineup summary for my own league. Yahoo Fantasy remains where I set lineups, manage the league, and make roster moves.</p>
-        <dl>
-          <div><dt>Data</dt><dd>Weekly matchups, scores, league settings, rosters, lineup slots, and player information available through the approved access.</dd></div>
-          <div><dt>Workflow</dt><dd>Use Yahoo OAuth for account authorization. Refresh during active viewing, with local caching and refresh limits.</dd></div>
-          <div><dt>Open in Yahoo</dt><dd>The matchup, team, and player rows would link to the relevant Yahoo pages when available for the signed-in account. <a href="https://football.fantasysports.yahoo.com/">Open Yahoo Fantasy Football</a> or <a href="https://sports.yahoo.com/fantasy/">browse Yahoo Fantasy coverage</a>.</dd></div>
-          <div><dt>Privacy</dt><dd>League data would stay in the developer’s private dashboard. The public showcase uses fictional teams, players, and scores. The proposed integration is read-only.</dd></div>
-        </dl>
-      </div>
+    <section id="yahoo">
+      <h2>Optional Yahoo Fantasy card</h2>
+      <p>I’d use read-only Yahoo Fantasy Sports API access to add a compact card for my own league. It would show my current matchup, lineup and players still to play. A relevant injury story or highlight could appear alongside it when another source has that coverage.</p>
+      <p>If I need the full matchup, team roster, player details, or to change a lineup, the card would link me back to the corresponding Yahoo page when available. Authorization and league data would stay with my private EVDash instance. <a href="https://football.fantasysports.yahoo.com/">Open Yahoo Fantasy Football</a>.</p>
     </section>
   </main>
-  <footer class="footer">
-    <div class="shell"><a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">EVDash</a><p>Independent personal project · Product concepts use generated data</p><a href="https://github.com/kp2828/evdash-about">Project contact on GitHub <span aria-hidden="true">↗</span></a></div>
-  </footer>
+  <footer class="page"><a href="https://github.com/kp2828/evdash-about">Project on GitHub</a></footer>
 </body>
 </html>
